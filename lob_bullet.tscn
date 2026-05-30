@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c266gheacq7g"]
+
+[ext_resource type="Script" uid="uid://oilygdgteorb" path="res://lob_bullet.gd" id="1_3i3my"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rd47l"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_3i3my"]
+
+[node name="LobBullet" type="CharacterBody3D" unique_id=678143678]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_3i3my")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1141961359]
+shape = SubResource("SphereShape3D_rd47l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=261468321]
+transform = Transform3D(0.955, 0, 0, 0, 0.955, 0, 0, 0, 0.955, 0, 0, 0)
+mesh = SubResource("SphereMesh_3i3my")

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bffs0yqr2jdrx"]
+
+[ext_resource type="Script" uid="uid://b0gd8hrqpvtbb" path="res://player.gd" id="1_u52ul"]
+[ext_resource type="PackedScene" uid="uid://ctp0o18g7yp8p" path="res://bullet.tscn" id="2_vonw3"]
+[ext_resource type="PackedScene" uid="uid://c266gheacq7g" path="res://lob_bullet.tscn" id="3_0b4ue"]
+[ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://enemy.tscn" id="5_1ainy"]
+[ext_resource type="Script" uid="uid://b3ywmieflv6hs" path="res://spawner.gd" id="5_f2txt"]
+[ext_resource type="Texture2D" uid="uid://deoptn2tgii31" path="res://Cartoon_green_texture_grass.jpg" id="6_1ainy"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_u52ul"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_vonw3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi3di"]
+albedo_color = Color(0.37738308, 0.4742235, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oi3di"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0b4ue"]
+albedo_color = Color(0.35622534, 0.4803763, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2txt"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u52ul"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ainy"]
+albedo_texture = ExtResource("6_1ainy")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vonw3"]
+size = Vector3(100, 0.5, 100)
+
+[node name="level" type="Node3D" unique_id=753079208]
+
+[node name="Spawner" type="Node3D" parent="." unique_id=898947710]
+script = ExtResource("5_f2txt")
+enemy_scene = ExtResource("5_1ainy")
+spawn_radius = 23.57
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=254810823 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0994525, -0.5)
+script = ExtResource("1_u52ul")
+bullet_scene = ExtResource("2_vonw3")
+lob_bullet_scene = ExtResource("3_0b4ue")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1882248958]
+shape = SubResource("ConvexPolygonShape3D_u52ul")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=2027828842]
+mesh = SubResource("PrismMesh_vonw3")
+surface_material_override/0 = SubResource("StandardMaterial3D_oi3di")
+
+[node name="HookVisualizer" type="Node3D" parent="Player" unique_id=1519451218]
+transform = Transform3D(0.9999642, -9.107827e-05, 0.008464767, 0.00013258799, 0.99998796, -0.004907476, -0.008464219, 0.004908421, 0.99995214, 0, -0.18997574, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/HookVisualizer" unique_id=109030373]
+transform = Transform3D(-1, 1.8189894e-12, -2.635643e-07, 3.6379788e-11, 0.099999994, 2.7939677e-09, 1.5087426e-07, 1.7462298e-10, -1.7499999, 0.008469097, 0.08183205, -2.0001326)
+mesh = SubResource("PlaneMesh_oi3di")
+surface_material_override/0 = SubResource("StandardMaterial3D_0b4ue")
+
+[node name="ClawVisualizer" type="Node3D" parent="Player" unique_id=2060194646]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 1.08, 0, -0.18997574, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/ClawVisualizer" unique_id=1051423167]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.75)
+mesh = SubResource("PlaneMesh_oi3di")
+surface_material_override/0 = SubResource("StandardMaterial3D_f2txt")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=662948004]
+transform = Transform3D(1, 0, 0, 0, 0.4967619, 0.8678869, 0, -0.8678869, 0.49676186, 0, 12.563, 5.590398)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=260774368]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 17.104708, 0)
+shadow_enabled = true
+
+[node name="ground" type="StaticBody3D" parent="." unique_id=1124066480]
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ground" unique_id=1622728652]
+transform = Transform3D(100, 0, 0, 0, 0.5, 0, 0, 0, 100, 0, 0, 0)
+mesh = SubResource("BoxMesh_u52ul")
+surface_material_override/0 = SubResource("StandardMaterial3D_1ainy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground" unique_id=1671756721]
+shape = SubResource("BoxShape3D_vonw3")
