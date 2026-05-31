@@ -6,6 +6,12 @@ var damage = 10
 
 var pierces = 0
 
+func _ready():
+	var forward_dir = -transform.basis.z
+	var up_dir = transform.basis.y
+	var spawn_offset = (forward_dir * 1.0) + (up_dir * 2.0)
+	global_position += spawn_offset
+
 func _physics_process(delta):
 
 	position -= transform.basis.z * speed * delta
