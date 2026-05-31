@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://2oqfqxx5b61g"]
 
 [ext_resource type="Script" uid="uid://caj72wyhdpind" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="ArrayMesh" uid="uid://1ntg0p52ftgu" path="res://tung.res" id="2_4gyqm"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_0b4ue"]
+[sub_resource type="Skin" id="Skin_qi2p4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oi3di"]
 
@@ -12,7 +13,11 @@ script = ExtResource("1_7k104")
 metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=358885345]
-mesh = SubResource("CapsuleMesh_0b4ue")
+transform = Transform3D(-131.305, 1.1479047e-05, 0, 5.017651e-13, 5.7395237e-06, 131.305, 1.1479047e-05, 131.305, -5.7395237e-06, 0, 0, 0)
+mesh = ExtResource("2_4gyqm")
+skin = SubResource("Skin_qi2p4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2072309658]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1971228213]
 shape = SubResource("CapsuleShape3D_oi3di")
